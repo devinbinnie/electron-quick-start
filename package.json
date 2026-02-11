@@ -4,7 +4,9 @@
   "description": "A minimal Electron application",
   "main": "main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:mas": "electron-builder --mac mas-dev"
   },
   "repository": "https://github.com/electron/minimal-repro",
   "keywords": [
@@ -17,6 +19,24 @@
   "author": "GitHub",
   "license": "CC0-1.0",
   "devDependencies": {
-    "electron": "^40.3.0"
+    "electron": "^40.3.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.electron.minimal-repro",
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": ["mas"],
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "mas": {
+      "hardenedRuntime": false,
+      "entitlements": "build/entitlements.mas.plist",
+      "entitlementsInherit": "build/entitlements.mas.inherit.plist"
+    },
+    "masDev": {
+      "provisioningProfile": "./dev.provisionprofile"
+    }
   }
 }
